@@ -19,10 +19,18 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-        const btn = <button>Click Me!</button>
+        const btn = <button>Click Me!</button>;
+        const para = <p>I am following a React tutorial from SuperSimple Dev</p>;
 
+        const div = (
+            <div>
+                {btn} 
+                {para}
+                {55+45}
+            </div>
+        );
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(btn);
+        ReactDOM.createRoot(container).render(div);
     </script>
 </body>
 
