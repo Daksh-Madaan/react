@@ -37,17 +37,19 @@
             );
         }
 
-        const app = (
-            <div>
+        function App() { 
+            return (
+            <>
                 <ChatInput/>
     
                 <Message type="human" message="User message"/>
                 <Message type="AI" message="AI message"/>
     
-            </div>
-        );
+            </>
+            );
+        }
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(app);
+        ReactDOM.createRoot(container).render(<App/>);
     </script>
 </body>
 
