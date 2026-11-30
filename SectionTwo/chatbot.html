@@ -7,7 +7,7 @@
 
 <body>
     <div class="js-container"></div>
-    
+
     <script src="react-basics.js"></script>
     <script src="https://unpkg.com/supersimpledev@3.2.1/external-library.js"></script>
 
@@ -23,33 +23,46 @@
                     <input type="text" placeholder="This is a placeholder" size={55}></input>
                     <input type="submit" value="Send"></input>
                 </>
-                
+
             );
         }
-        function Message({message,type}) {
+        function Message({ message, type }) {
             // const message = props.message;
             // const {message, type} = props;
             return (
-                <div style={{display: 'flex', flexDirection: type === 'human'?'row-reverse':'row'}}>
-                    <p>{message}</p>
-                    <img src={type === "human"?"pfp.jpg":"pfp2.jpg"} width={100} />
+                <div style={{
+                    display: 'flex',
+                    flexDirection: type === 'human' ? 'row-reverse' : 'row',
+                    justifyContent: type === 'human' ? 'flex-start' : 'flex-start',
+                    alignItems: 'center',
+                    gap: '10px',
+                    width: '100%',
+                    marginLeft: type === 'human' ? 'auto' : '0'
+                }}>
+                    <img src={type === "human" ? "pfp.jpg" : "pfp2.jpg"} width={65} />
+                    <p>{ message }</p>    
                 </div>
             );
         }
 
-        function App() { 
+        function App() {
+            const messages = [
+                { id:1, message: "User Message", type: "human" },
+                { id:2, message: "AI Message", type: "AI" }
+            ];
             return (
-            <>
-                <ChatInput/>
-    
-                <Message type="human" message="User message"/>
-                <Message type="AI" message="AI message"/>
-    
-            </>
+                <>
+                    <ChatInput />
+                    {
+                        messages.map((obj) => {
+                            return (<Message message={obj.message} type={obj.type} key={obj.id} />)
+                        })
+                    }
+                </>
             );
         }
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(<App/>);
+        ReactDOM.createRoot(container).render(<App />);
     </script>
 </body>
 
