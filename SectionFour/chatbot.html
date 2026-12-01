@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ChatBot</title>
+</head>
+<style>
+    .app {
+        max-width: 600px;
+        margin: auto;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        scrollbar-width: none;
+    }
+    .sendBtn,.message{
+        background-color: seagreen;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        margin-left: 10px;
+    }
+    .textInp{
+        padding: 10px;
+        border: 2px solid gainsboro;
+        border-radius: 10px;
+        flex-grow: 1;
+    }
+    .inpBox{
+        display: flex;
+        width: 100%;
+        justify-content: center;
+    }
+    .messagesArea{
+        height: 400px;
+        overflow-y: auto;
+    }
+</style>
+<body>
+    <div class="js-container"></div>
+
+    <script src="react-basics.js"></script>
+    <script src="https://unpkg.com/supersimpledev@3.2.1/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        
+        
+        function ChatInput({setMsg, current}) {
+            const [Text,setText] = React.useState('');
+            function sendMsg() {
+                const temp = [...current,{id: current.length + 1, message:Text,type:'human'}];
+                setMsg([...temp,{id: temp.length + 1, message: Chatbot.getResponse(Text),type:'AI'}]);
+                setText('');
+            }
+            function saveInput(event) {
+                setText(event.target.value);
+            }
+            return (
+                <div className="inpBox">
+                    <input className="textInp" onChange={saveInput} type="text" placeholder="This is a placeholder" value={Text}></input>
+                    <input className="sendBtn" onClick={sendMsg} type="submit" value="Send"></input>
+                </div>
+
+            );
+        }
+        function Message({ message, type }) {
+            // const message = props.message;
+            // const {message, type} = props;
+            return (
+                <div style={{
+                    display: 'flex',
+                    flexDirection: type === 'human' ? 'row-reverse' : 'row',
+                    justifyContent: type === 'human' ? 'flex-start' : 'flex-start',
+                    alignItems: 'center',
+                    gap: '10px',
+                    width: '100%',
+                    marginLeft: type === 'human' ? 'auto' : '0'
+                }}>
+                    <img style={{borderRadius:'50%'}} src={type === "human" ? "pfp.jpg" : "pfp2.jpg"} width={65} />
+                    <p className="message">{ message }</p>    
+                </div>
+            );
+        }
+        function MessagesArea({current}) {
+            const element = React.useRef(null);
+
+            React.useEffect(() => {
+               const messageElement = element.current;
+               if (messageElement) {
+                    messageElement.scrollTop = messageElement.scrollHeight;
+               }
+            },[current]);
+
+            return (
+                <div className="messagesArea" ref={element}>
+                    {
+                        current.map((obj) => {
+                            return (<Message message={obj.message} type={obj.type} key={obj.id} />)
+                        })
+                    }
+                </div>
+            );
+        }
+        function App() {
+            const [current,setMsg] = React.useState(
+                [
+                    { id:1, message: "User Message", type: "human" },
+                    { id:2, message: "AI Message", type: "AI" }
+                ]
+            );
+            return (
+                <div className="app">
+                    <ChatInput setMsg={setMsg} current={current} />
+                    <MessagesArea current={current} />
+                </div>
+            );
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>
