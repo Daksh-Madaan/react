@@ -1,0 +1,4 @@
+.messagesArea {
+  height: 400px;
+  overflow-y: auto;
+}

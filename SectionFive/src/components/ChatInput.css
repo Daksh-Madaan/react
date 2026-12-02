@@ -1,0 +1,21 @@
+.sendBtn {
+  background-color: seagreen;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  margin-left: 10px;
+}
+
+.textInp {
+  padding: 10px;
+  border: 2px solid gainsboro;
+  border-radius: 10px;
+  flex-grow: 1;
+}
+
+.inpBox {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
