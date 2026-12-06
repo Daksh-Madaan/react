@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+h1,h2,h3,h4,h5,h6 {
+  font-family: 'Instrument Serif', serif;
+}
+a {
+  font-family: 'JetBrains Mono', monospace;
+}
